@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_form_bloc/flutter_form_bloc.dart';
-import 'package:liquid_progress_indicator/liquid_progress_indicator.dart';
 import 'package:rxdart/rxdart.dart';
 
 void main() => runApp(const App());
@@ -221,18 +220,24 @@ class _LiquidLinearProgressIndicatorWithTextState
 
   @override
   Widget build(BuildContext context) {
-    return LiquidLinearProgressIndicator(
-      value: _tween!.evaluate(animation) as double,
-      valueColor:
-          AlwaysStoppedAnimation(Theme.of(context).primaryColor.withAlpha(150)),
-      backgroundColor: Colors.white,
-      borderColor: Theme.of(context).primaryColor,
-      borderWidth: 0,
-      borderRadius: 0,
-      center: Text(
-        '${((_tween!.evaluate(animation)! as double) * 100).ceil().toString()}%',
-        style: const TextStyle(color: Colors.black87, fontSize: 16),
-      ),
+    final value = _tween!.evaluate(animation) as double;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        SizedBox.expand(
+          child: LinearProgressIndicator(
+            value: value,
+            valueColor: AlwaysStoppedAnimation(
+              Theme.of(context).primaryColor.withAlpha(150),
+            ),
+            backgroundColor: Colors.white,
+          ),
+        ),
+        Text(
+          '${(value * 100).ceil()}%',
+          style: const TextStyle(color: Colors.black87, fontSize: 16),
+        ),
+      ],
     );
   }
 
